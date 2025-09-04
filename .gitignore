@@ -1,0 +1,14 @@
+# Node
+node_modules
+.env
+/dist
+
+# React
+frontend/node_modules
+frontend/.env
+
+# Logs
+*.log
+
+# Docker
+**/docker-compose.override.yml

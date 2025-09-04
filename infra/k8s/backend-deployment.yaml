@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: fleet-monitoring-backend:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NODE_ENV
+          value: production
+        - name: MONGO_URI
+          value: mongodb://mongo:27017/fleet
+        - name: POSTGRES_URI
+          value: postgres://user:pass@postgres:5432/fleet
+        - name: KAFKA_BROKER
+          value: kafka:9092
